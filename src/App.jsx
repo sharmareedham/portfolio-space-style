@@ -10,8 +10,7 @@ function App() {
   <ShootingStars />
 </div>
 
-{/* 3D Astronaut */}
-<UniverseScene />
+
 
       {/* 3D Universe and Astronaut */}
       <UniverseScene />
@@ -509,13 +508,7 @@ function App() {
       <section className="contact-section" id="contact">
 
         {/* Cosmic portal */}
-        <div id="earth" className="contact-portal">
-
-          <div className="portal-ring ring-one"></div>
-          <div className="portal-ring ring-two"></div>
-          <div className="portal-core"></div>
-
-        </div>
+       <div id="earth" className="planet-spot"></div>
 
         <div className="contact-content">
 
