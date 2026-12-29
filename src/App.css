@@ -451,7 +451,7 @@
   filter: drop-shadow(0 0 18px rgba(70, 145, 220, 0.25));
 }
 
-.portfolio > *:not(.space-background):not(.astro):not(.warp) {
+.portfolio > *:not(.space-background):not(.astro):not(.warp):not(.universe-scene) {
   position: relative;
   z-index: 2;
 }
@@ -1285,4 +1285,93 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
+}
+
+
+.universe-scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.universe-scene canvas {
+  display: block;
+}
+
+.universe-scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.universe-scene canvas {
+  display: block;
+}
+
+.hero-section,
+.about-section,
+.projects-section,
+.skills-section,
+.journey-section,
+.contact-section {
+  position: relative;
+  z-index: 2;
+}
+/* ===== SPACE JOURNEY ===== */
+.about-container, .project-card, .skill-card, .journey-card { position: relative; }
+
+.about-container {
+  padding: 36px;
+  border: 1px solid rgba(130, 170, 230, 0.2);
+  border-radius: 28px;
+  background: rgba(13, 17, 39, 0.72);
+}
+
+/* solar-panel strip, so cards look like satellites */
+.about-container::before, .project-card::before, .skill-card::before, .journey-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 18%; right: 18%; height: 7px;
+  background: repeating-linear-gradient(90deg, #4f7fd6 0 18px, #14244d 18px 21px);
+  border-radius: 0 0 6px 6px;
+}
+
+@media (min-width: 1000px) {
+  .about-section, .projects-section, .skills-section, .journey-section {
+    padding-left: 4%;
+    padding-right: 22vw;
+  }
+}
+
+.contact-section {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 22vh 6% 4vh;
+}
+.planet-spot { width: min(260px, 24vh, 55vw); aspect-ratio: 1; flex-shrink: 0; margin-bottom: 12px; }
+.contact-eyebrow { margin-bottom: 8px; }
+.contact-title { font-size: clamp(1.8rem, 7vh, 3.2rem); }
+.contact-description { margin: 12px auto 18px; line-height: 1.6; }
+.contact-footer { margin-top: 18px; }
+
+/* ===== dive gaps and landing layout ===== */
+.about-section { margin-top: 80vh; }
+.projects-section, .skills-section, .journey-section { margin-top: 70vh; }
+
+/* text on top, new world underneath */
+.contact-section {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 8vh 6% 0;
+}
+.planet-spot { width: 100%; height: 36vh; aspect-ratio: auto; margin: 0; }
+
+.contact-section {
+  margin-top: 180vh;
 }
