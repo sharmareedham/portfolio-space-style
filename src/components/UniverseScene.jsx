@@ -4,7 +4,7 @@ import { useGLTF, useAnimations, Environment } from '@react-three/drei'
 import * as THREE from 'three'
 
 // ---- easy settings ----
-const FACING = 0          // astronaut faces the wrong way? try Math.PI or Math.PI / 2
+const FACING = -0.1         // astronaut faces the wrong way? try Math.PI or Math.PI / 2
 const LENGTH = 90         // tunnel length
 const FOV = 48
 const TUNNEL = 'waves'    // 'waves' = glowing wavy rings, 'shapes' = the earlier tunnel
@@ -297,9 +297,15 @@ function Journey({ wrapper, flash, burst, core, fill }) {
     const dive = calm ? 0 : clamp(s / (H * 1.2), 0, 1)
     const box = spot.getBoundingClientRect()
 
-    // arrival: q goes 0 -> 1 as the contact section comes in
+    // arrival: q goes 0 -> 1 after the contact section has scrolled away
     const bottom = document.documentElement.scrollHeight - H
-    const q = clamp((window.scrollY - bottom + H * 2.4) / (H * 2.4), 0, 1)
+    // the flash starts here: a bit more than two screens above the planet
+    const flashStart = Math.min(box.top + window.scrollY - H * 2.1, bottom - H)
+    const vanishStart = flashStart - H * 0.55
+    const q =
+      window.scrollY < flashStart
+        ? 0.22 * clamp((window.scrollY - vanishStart) / (H * 0.55), 0, 1)
+        : 0.22 + 0.78 * clamp((window.scrollY - flashStart) / Math.max(bottom - flashStart, 1), 0, 1)
     const velocity = Math.min(Math.abs(window.scrollY - s) / H, 1)
     const phase = (a, b) => smooth(clamp((q - a) / (b - a), 0, 1))
     const land = calm ? 1 : phase(0.78, 1)
@@ -385,7 +391,7 @@ function Journey({ wrapper, flash, burst, core, fill }) {
     let y = lerp(hero[1], H / 2, turn)
     let h = lerp(hero[2], wide ? H * 0.55 : H * 0.32, turn)
     // gets smaller and smaller the deeper it goes
-    const deep = calm ? 0 : clamp((s - H * 0.45) / Math.max(bottom - H * 2.85, 1), 0, 1)
+    const deep = calm ? 0 : clamp((s - H * 0.45) / Math.max(vanishStart - H * 0.45, 1), 0, 1)
     h = lerp(h, H * 0.06, deep ** 0.8)
     x += Math.sin(wander * 0.8) * W * 0.012 * fall // very slight drift
     y += Math.sin(wander * 1.1) * H * 0.015 * fall

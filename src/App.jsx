@@ -1,28 +1,33 @@
+
 import ShootingStars from './components/ShootingStars'
 import './App.css'
 import UniverseScene from './components/UniverseScene'
+import StarCursor from './components/StarCursor'
+import ProjectsCarousel from './components/ProjectsCarousel'
+import SkillsAsteroids from './components/SkillsAsteroids'
+import Certificates from './components/Certificates'
+import './components/Certificates.css'
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
 
 function App() {
   return (
     <div className="portfolio">
-      {/* Space background and shooting stars */}
-<div className="space-background">
-  <ShootingStars />
-</div>
 
+      {/* SPACE BACKGROUND */}
+      <div className="space-background">
+        <ShootingStars />
+      </div>
 
-
-      {/* 3D Universe and Astronaut */}
+      {/* 3D UNIVERSE */}
       <UniverseScene />
+      <StarCursor />
 
       {/* HERO SECTION */}
       <main className="hero-section" id="top">
 
-        {/* NAVIGATION */}
         <nav className="navbar">
-
           <a href="#top" className="nav-logo">
-            REEDHAM.
+            <span>&lt;RS&gt;</span> REEDHAM.
           </a>
 
           <div className="nav-links">
@@ -31,15 +36,14 @@ function App() {
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
             <a href="#journey">Journey</a>
+            <a href="#workflow">How We'll Work</a>
           </div>
 
           <a href="#contact" className="hero-btn primary-btn">
             Let's Talk ↗
           </a>
-
         </nav>
 
-        {/* INTRODUCTION */}
         <div className="hero-content">
 
           <p className="hero-greeting">
@@ -62,7 +66,6 @@ function App() {
           </p>
 
           <div className="hero-buttons">
-
             <a href="#projects" className="hero-btn primary-btn">
               Explore My Work ↗
             </a>
@@ -70,19 +73,26 @@ function App() {
             <a href="#contact" className="hero-btn secondary-btn">
               Let's Connect
             </a>
-
+            <a
+               href="/resume.pdf"
+               target="_blank"
+               rel="noreferrer"
+               className="hero-btn secondary-btn resume-btn"
+          >
+              📄 Resume
+           </a>
           </div>
 
         </div>
-
       </main>
 
+      
       {/* ABOUT SECTION */}
       <section className="about-section" id="about">
 
         <div className="about-container">
 
-          {/* Portrait */}
+          {/* PORTRAIT */}
           <div className="about-visual">
 
             <div className="portrait-orbit orbit-one"></div>
@@ -102,7 +112,7 @@ function App() {
 
           </div>
 
-          {/* Introduction */}
+          {/* INTRODUCTION */}
           <div className="about-content">
 
             <p className="about-eyebrow">
@@ -114,29 +124,32 @@ function App() {
               <span> me.</span>
             </h2>
 
-            <p className="about-text">
-              Hey! I'm Reedham, a Computer Science student
-              with a curious mind and a love for creating
-              things with technology.
+            <p className="about-text about-lead">
+             A good website does more than look impressive. It loads
+             quickly, makes sense at first glance and helps people do
+             what they came to do. That's the standard I build towards.
             </p>
 
             <p className="about-text">
-              I enjoy exploring web development, experimenting
-              with AI-powered ideas and turning what I learn
-              into practical projects.
+              I'm Reedham Sharma, a web developer in my final year of
+              B.Tech in Computer Science and Engineering. I've interned
+              at Solitaire Infosys, Mohali, and built projects including
+              an online interview assistant powered by React, FastAPI
+              and Google Gemini.
             </p>
 
             <p className="about-text">
-              For me, every new skill is another opportunity
-              to create something meaningful. I'm always
-              learning, experimenting and discovering what's
-              possible.
+               When we work together, you'll know the scope, timeline and
+               price before development starts, and you'll see progress
+               as your site takes shape.
             </p>
 
             <div className="about-tags">
-              <span>Curious Mind</span>
-              <span>Creative Thinker</span>
-              <span>Always Learning</span>
+               <span>Web Development</span>
+               <span>Responsive Design</span>
+               <span>React</span>
+               <span>Open to Freelance</span>
+
             </div>
 
           </div>
@@ -144,6 +157,7 @@ function App() {
         </div>
 
       </section>
+
 
       {/* PROJECTS SECTION */}
       <section className="projects-section" id="projects">
@@ -165,114 +179,7 @@ function App() {
 
         </div>
 
-        <div className="projects-grid">
-
-          {/* PROJECT 1 */}
-          <article className="project-card">
-
-            <div className="project-number">01 / FEATURED</div>
-
-            <div className="project-preview interview-preview">
-
-              <span className="preview-icon">✦</span>
-
-              <h3>AI Interview Assistant</h3>
-
-              <p>Practice. Improve. Succeed.</p>
-
-              <div className="preview-window">
-
-                <span>INTERVIEW SESSION</span>
-
-                <div className="preview-line"></div>
-                <div className="preview-line short"></div>
-
-                <span className="preview-status">
-                  ● AI is evaluating...
-                </span>
-
-              </div>
-
-            </div>
-
-            <div className="project-info">
-
-              <h3>Online Interview Assistant</h3>
-
-              <p>
-                An AI-powered platform that helps candidates
-                prepare for interviews through technical and
-                soft-skill questions with personalized feedback.
-              </p>
-
-              <div className="project-tags">
-                <span>React</span>
-                <span>Python</span>
-                <span>FastAPI</span>
-                <span>AI / GenAI</span>
-                <span>SQL</span>
-              </div>
-
-              <div className="project-footer">
-                <span>AI & Web Development</span>
-                <span>↗</span>
-              </div>
-
-            </div>
-
-          </article>
-
-          {/* PROJECT 2 */}
-          <article className="project-card">
-
-            <div className="project-number">02 / FEATURED</div>
-
-            <div className="project-preview bus-preview">
-
-              <span className="preview-icon">✧</span>
-
-              <h3>BusMitra</h3>
-
-              <p>Your journey, made easier.</p>
-
-              <div className="bus-route">
-                <span>●</span>
-                <div></div>
-                <span>●</span>
-              </div>
-
-              <p className="route-label">
-                Route information • Bus updates
-              </p>
-
-            </div>
-
-            <div className="project-info">
-
-              <h3>BusMitra</h3>
-
-              <p>
-                A roadways information platform designed
-                to make bus journeys easier by bringing
-                useful travel information together.
-              </p>
-
-              <div className="project-tags">
-                <span>Web Development</span>
-                <span>Transportation</span>
-                <span>Bus Information</span>
-              </div>
-
-              <div className="project-footer">
-                <span>Web Application</span>
-                <span>↗</span>
-              </div>
-
-            </div>
-
-          </article>
-
-        </div>
+        <ProjectsCarousel />
 
       </section>
 
@@ -296,90 +203,7 @@ function App() {
 
         </div>
 
-        <div className="skills-grid">
-
-          <div className="skill-card">
-
-            <div className="skill-card-top">
-              <span>01</span>
-              <span>⌘</span>
-            </div>
-
-            <h3>Programming Languages</h3>
-
-            <p>The foundation behind my logic.</p>
-
-            <div className="skill-list">
-              <span>Python</span>
-              <span>C</span>
-              <span>C++</span>
-              <span>Java</span>
-              <span>JavaScript</span>
-            </div>
-
-          </div>
-
-          <div className="skill-card">
-
-            <div className="skill-card-top">
-              <span>02</span>
-              <span>✧</span>
-            </div>
-
-            <h3>Frontend Development</h3>
-
-            <p>Building interactive experiences.</p>
-
-            <div className="skill-list">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>React</span>
-              <span>JavaScript</span>
-            </div>
-
-          </div>
-
-          <div className="skill-card">
-
-            <div className="skill-card-top">
-              <span>03</span>
-              <span>◈</span>
-            </div>
-
-            <h3>Backend & Database</h3>
-
-            <p>Making applications work behind the scenes.</p>
-
-            <div className="skill-list">
-              <span>Python</span>
-              <span>FastAPI</span>
-              <span>SQL</span>
-              <span>MySQL</span>
-            </div>
-
-          </div>
-
-          <div className="skill-card">
-
-            <div className="skill-card-top">
-              <span>04</span>
-              <span>✦</span>
-            </div>
-
-            <h3>Exploring Next</h3>
-
-            <p>Areas I want to grow into.</p>
-
-            <div className="skill-list">
-              <span>AI / ML</span>
-              <span>Cybersecurity</span>
-              <span>Generative AI</span>
-              <span>MERN Stack</span>
-            </div>
-
-          </div>
-
-        </div>
+        <SkillsAsteroids />
 
         <p className="skills-note">
           ✦ Always learning. Always experimenting.
@@ -387,7 +211,7 @@ function App() {
 
       </section>
 
-      {/* EDUCATION & JOURNEY SECTION */}
+      {/* JOURNEY SECTION */}
       <section className="journey-section" id="journey">
 
         <div className="journey-heading">
@@ -401,8 +225,8 @@ function App() {
           </h2>
 
           <p className="journey-subtitle">
-            Learning, experimenting and finding my own
-            path through the world of technology.
+            From learning the fundamentals to building real-world
+            projects, every experience takes me one step forward.
           </p>
 
         </div>
@@ -417,7 +241,7 @@ function App() {
             <div className="journey-card">
 
               <span className="journey-category">
-                EDUCATION
+                ✦ EDUCATION
               </span>
 
               <h3>Bachelor of Technology</h3>
@@ -425,8 +249,8 @@ function App() {
               <h4>Computer Science & Engineering</h4>
 
               <p>
-                Shri Krishan Institute of Engineering
-                and Technology, affiliated with
+                Pursuing my B.Tech at Shri Krishan Institute
+                of Engineering and Technology, affiliated with
                 Kurukshetra University.
               </p>
 
@@ -435,37 +259,37 @@ function App() {
               </span>
 
             </div>
-
           </div>
+          
 
-          {/* TECHNICAL LEARNING */}
-          <div className="journey-item">
+    {/* MERN STACK INTERNSHIP */}
+      <div className="journey-item">
 
-            <div className="journey-marker">02</div>
+        <div className="journey-marker">02</div>
 
-            <div className="journey-card">
+         <div className="journey-card">
 
-              <span className="journey-category">
-                EXPLORATION
-              </span>
+         <span className="journey-category">
+          ✦ PROFESSIONAL EXPERIENCE
+         </span>
 
-              <h3>Exploring Technology</h3>
+         <h3>MERN Stack Internship</h3>
 
-              <h4>Learning beyond the classroom</h4>
+          <h4>Solitaire Infosys, Mohali</h4>
 
-              <p>
-                Exploring programming, web development,
-                databases and AI-powered technologies
-                while strengthening my technical foundation.
-              </p>
+           <p>
+             Gained practical exposure to full-stack web development
+             through MERN Stack training, exploring modern web
+             technologies and application development.
+           </p>
 
-              <span className="journey-status">
-                Always Learning
-              </span>
+          <span className="journey-status">
+            Completed
+          </span>
 
-            </div>
+           </div>
+         </div>
 
-          </div>
 
           {/* PROJECTS */}
           <div className="journey-item">
@@ -475,86 +299,352 @@ function App() {
             <div className="journey-card">
 
               <span className="journey-category">
-                BUILDING
+                ✦ CREATION & EXPLORATION
               </span>
 
               <h3>Turning Ideas into Projects</h3>
 
-              <h4>Learning by creating</h4>
+              <h4>Learning by building</h4>
 
               <p>
-                Working on projects like Online Interview
-                Assistant and BusMitra, applying what I learn
-                to build practical applications.
+                Creating projects like Online Interview Assistant,
+                BusMitra and other web experiences while exploring
+                new technologies and strengthening my skills.
               </p>
 
               <span className="journey-status">
-                Growing Through Experience
+                Always Building
               </span>
 
             </div>
+          </div>
 
+          {/* FREELANCING */}
+          <div className="journey-item">
+
+            <div className="journey-marker">04</div>
+
+            <div className="journey-card">
+
+              <span className="journey-category">
+                ✦ NEW BEGINNING
+              </span>
+
+              <h3>Beginning My Freelance Journey</h3>
+
+              <h4>Turning skills into opportunities</h4>
+
+              <p>
+                Taking my first steps into freelancing, with a
+                goal of working on real client projects, solving
+                problems and creating meaningful digital experiences.
+              </p>
+
+              <span className="journey-status">
+                Journey in Progress
+              </span>
+
+            </div>
           </div>
 
         </div>
 
         <p className="journey-footer">
-          ✦ This is only the beginning of my journey.
+          ✦ Every new experience is another chapter.
         </p>
 
       </section>
 
+    
+      
+      {/* HOW WE'LL WORK - PLANETARY TIMELINE */}
+      <section className="workflow-section" id="workflow">
+
+        <div className="workflow-heading">
+          <p className="workflow-eyebrow">✦ THE WAY WE CREATE</p>
+          <h2 className="workflow-title">
+            From idea <span>to orbit.</span>
+          </h2>
+          <p className="workflow-subtitle">
+            Every great project follows a journey.
+            Here's how we'll bring your idea to life.
+          </p>
+        </div>
+
+        
+<div className="workflow-universe">
+
+  <div className="workflow-orbit orbit-a"></div>
+  <div className="workflow-orbit orbit-b"></div>
+
+  {[
+    {
+      number: '01',
+      title: 'DISCOVERY',
+      description: 'We discuss your idea, goals and requirements to understand exactly what you need.',
+      position: 'planet-discovery',
+      color: 'discovery'
+    },
+    {
+      number: '02',
+      title: 'PLANNING',
+      description: 'We finalize project features, scope, timeline and pricing before development.',
+      position: 'planet-planning',
+      color: 'planning'
+    },
+    {
+      number: '03',
+      title: 'DEVELOPMENT',
+      description: 'I design and build your solution, sharing progress as your idea comes to life.',
+      position: 'planet-development',
+      color: 'development'
+    },
+    {
+      number: '04',
+      title: 'DELIVERY',
+      description: 'Testing, final refinements, deployment and project handover.',
+      position: 'planet-delivery',
+      color: 'delivery'
+    },
+    {
+      number: '05',
+      title: 'SUPPORT',
+      description: 'Feedback, fixes and agreed maintenance even after the project is delivered.',
+      position: 'planet-support',
+      color: 'support'
+    }
+  ].map((step) => (
+    <div
+      className={`interactive-planet ${step.position} ${step.color}`}
+      key={step.number}
+      tabIndex={0}
+      role="group"
+      aria-label={`${step.number}: ${step.title}`}
+    >
+      <div className="planet-inner">
+        {/* Number and name stay visible while the planet is small */}
+        <div className="planet-label">
+          <span className="planet-number">{step.number}</span>
+          <span className="planet-name">{step.title}</span>
+        </div>
+
+        {/* Full details appear when the planet is hovered or focused */}
+        <div className="planet-information">
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </div>
+      </div>
+    </div>
+  ))}
+
+  <div className="workflow-decoration decor-one"></div>
+  <div className="workflow-decoration decor-two"></div>
+  <div className="workflow-decoration decor-three"></div>
+
+</div>
+
+
+        <p className="workflow-footer">
+          ✦ Your idea. Our collaboration. One finished mission.
+        </p>
+
+      </section>
+     
+     <Certificates />
+
       {/* CONTACT SECTION */}
       <section className="contact-section" id="contact">
 
-        {/* Cosmic portal */}
+       {/* Keep this for the 3D universe landing animation */}
        <div id="earth" className="planet-spot"></div>
 
-        <div className="contact-content">
+       <div className="contact-content">
 
           <p className="contact-eyebrow">
-            ✦ TRANSMISSION OPEN
+            ✦ THE NEXT CHAPTER STARTS HERE
           </p>
 
           <h2 className="contact-title">
-            Have an idea?
+            Let's create something
             <br />
-            <span>Let's make it happen.</span>
+            <span>beyond the ordinary.</span>
           </h2>
 
           <p className="contact-description">
-            Whether it's an interesting project, a creative
-            collaboration or just a conversation about technology,
-            I'd love to hear from you.
+            Have an idea, a project or an opportunity in mind?
+            I'm always open to meaningful collaborations and
+            interesting conversations.
           </p>
 
-          <div className="contact-buttons">
+           <div className="cx-grid">
+  {/* LEFT CARD */}
+  <div className="cx-card">
+    <h3>Let's connect.</h3>
+    <p className="cx-text">
+      I'd love to hear what you're working on.
+      Reach out through any of these channels.
+    </p>
 
-            <a
-              href="mailto:sharmareedham118@gmail.com"
-              className="contact-btn contact-primary"
-            >
-              Send me an email ↗
-            </a>
+    <div className="cx-row">
+      <span className="cx-icon">✉</span>
+      <div className="cx-info">
+        <small>EMAIL ADDRESS</small>
+        <a href="mailto:sharmareedham118@gmail.com">sharmareedham118@gmail.com</a>
+      </div>
+      <button
+        type="button"
+        className="cx-copy"
+        aria-label="Copy email address"
+        onClick={(e) => {
+          const button = e.currentTarget
+          navigator.clipboard.writeText('sharmareedham118@gmail.com').then(() => {
+            button.textContent = '✓'
+            setTimeout(() => (button.textContent = '⧉'), 2000)
+          })
+        }}
+      >
+        ⧉
+      </button>
+    </div>
 
-            <a
-              href="https://www.linkedin.com/in/sharmareedham"
-              target="_blank"
-              rel="noreferrer"
-              className="contact-btn contact-secondary"
-            >
-              Connect on LinkedIn ↗
-            </a>
+    <div className="cx-row">
+      <span className="cx-icon">⌖</span>
+      <div className="cx-info">
+        <small>LOCATION</small>
+        <span>Kurukshetra, Haryana, India</span>
+      </div>
+    </div>
 
+    <div className="cx-row">
+      <span className="cx-icon">⌘</span>
+      <div className="cx-info">
+        <small>SOCIAL &amp; PROFESSIONAL LINKS</small>
+        <div className="cx-chips">
+          <a href="https://github.com/sharmareedham" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a>
+          <a href="https://www.linkedin.com/in/sharmareedham" target="_blank" rel="noreferrer"><FaLinkedin /> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <div className="cx-points">
+      <div className="cx-point">
+        <span>✓</span>
+        <div>
+          <strong>100% Code Ownership</strong>
+          <small>You get the full source code</small>
+        </div>
+         </div>
+           <div className="cx-point">
+            <span>⚙</span>
+           <div>
+             <strong>Modern Tech Stack</strong>
+             <small>React, JavaScript, Node.js &amp; Python</small>
+            </div>
+           </div>
+                <div className="cx-point">
+                <span>▣</span>
+            <div>
+              <strong>Responsive Design</strong>
+                <small>Built for phones and laptops</small>
+            </div>
+           </div>
+            <div className="cx-point">
+                 <span>↻</span>
+              <div>
+                    <strong>Bug Fix Support</strong>
+                    <small>Free fixes for 15 days after delivery</small>
+               </div>
+             </div>
+            </div>
           </div>
 
-          <p className="contact-footer">
-            ✦ Thanks for exploring my universe.
-          </p>
+        {/* RIGHT CARD */}
+           <div className="cx-card cx-project">
+               <span className="contact-card-eyebrow">✦ HAVE SOMETHING IN MIND?</span>
+                <h3>Have a project worth exploring?</h3>
+             <p className="cx-text">
+                From web development to creative digital ideas,
+                let's turn possibilities into something real.
+             </p>
+              <a
+                href="mailto:sharmareedham118@gmail.com?subject=Let's%20Work%20Together"
+                      className="cx-send"
+               >
+                Send me an email ↗
+              </a>
+             <span className="contact-availability">✦ Open to freelance opportunities</span>
+           </div>
+         </div>
 
         </div>
 
       </section>
+
+      {/* FOOTER */}
+      <footer className="site-footer">
+
+        <div className="footer-signature">
+          &lt;/RS&gt;
+        </div>
+
+        <p className="footer-description">
+          Building ideas with curiosity, creativity and code.
+        </p>
+
+        <div className="footer-socials">
+
+          <a
+            href="https://github.com/sharmareedham"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+          >
+            <FaGithub /> GitHub
+
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/sharmareedham"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+        
+            <FaLinkedin /> LinkedIn
+
+          </a>
+
+          <a
+            href="mailto:sharmareedham118@gmail.com"
+            aria-label="Email"
+          >
+           
+            <FaEnvelope /> Email
+          </a>
+
+        </div>
+        <p className="asset-credit">
+         3D model adapted and animated for this portfolio ·
+          <a href="https://skfb.ly/pPBUM" target="_blank" rel="noopener noreferrer">
+           Astronaut by Jungle Jim
+          </a>
+           · Licensed under{' '}
+          <a
+             href="https://creativecommons.org/licenses/by/4.0/"
+             target="_blank"
+              rel="noopener noreferrer"
+          >
+             CC BY 4.0
+           </a>
+         </p>
+
+        <div className="footer-bottom">
+          <span>© 2026 Reedham Sharma. All rights reserved.</span>
+          <span>✦ Crafted with curiosity and code.</span>
+        </div>
+
+      </footer>
+
 
     </div>
   )
